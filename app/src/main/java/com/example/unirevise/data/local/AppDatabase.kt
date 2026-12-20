@@ -1,4 +1,4 @@
-ppackage com.example.unirevise.data.local
+package com.example.unirevise.data.local
 
 import android.content.Context
 import androidx.room.Database

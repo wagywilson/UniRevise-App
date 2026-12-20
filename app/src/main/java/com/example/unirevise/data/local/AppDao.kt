@@ -22,7 +22,7 @@ interface AppDao {
     suspend fun insertTopics(topics: List<TopicEntity>)
 
     @Query("UPDATE topics SET isDownloaded = :downloaded WHERE id = :topicId")
-    suspend fun setTopicDownloaded(topicId: Int, downloaded: Boolean)
+    suspend fun setTopicDownloaded(topicId: Int, downloaded: Boolean): Int
 
     // --- Lessons ---
     @Query("SELECT * FROM lessons WHERE topicId = :topicId ORDER BY id ASC")
@@ -52,14 +52,14 @@ interface AppDao {
     suspend fun insertAttempt(attempt: AttemptEntity)
 
     @Query("UPDATE attempts SET isSynced = 1 WHERE clientUuid = :uuid")
-    suspend fun markAttemptSynced(uuid: String)
+    suspend fun markAttemptSynced(uuid: String): Int
 
     // --- Leaderboard ---
     @Query("SELECT * FROM leaderboard WHERE (:topicId IS NULL OR topicId = :topicId) ORDER BY bestPercentage DESC, fastestTimeSec ASC")
     fun observeLeaderboard(topicId: Int?): Flow<List<LeaderboardEntity>>
 
     @Query("DELETE FROM leaderboard WHERE (:topicId IS NULL OR topicId = :topicId)")
-    suspend fun clearLeaderboard(topicId: Int?)
+    suspend fun clearLeaderboard(topicId: Int?): Int
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertLeaderboard(entries: List<LeaderboardEntity>)
