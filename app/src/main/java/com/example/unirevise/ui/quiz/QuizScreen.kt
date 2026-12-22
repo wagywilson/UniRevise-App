@@ -1,4 +1,4 @@
-package com.unirevise.ui.quiz
+package com.example.unirevise.ui.quiz
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
@@ -14,7 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.unirevise.data.local.QuestionEntity
+import com.example.unirevise.data.local.QuestionEntity
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

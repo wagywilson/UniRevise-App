@@ -7,8 +7,23 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 
 private val Context.dataStore by preferencesDataStore(name = "unirevise_prefs")
-
+data class UserProfile(
+    val userId: Int,
+    val fullName: String,
+    val regNumber: String?,
+    val email: String
+)
 class SessionManager (private val context: Context){
+
+    val userProfileFlow: Flow<UserProfile?> = context.dataStore.data.map { prefs ->
+        val id = prefs[KEY_USER_ID] ?: return@map null
+        UserProfile(
+            userId = id,
+            fullName = prefs[KEY_FULL_NAME] ?: "Student",
+            regNumber = prefs[KEY_REG_NUMBER],
+            email = prefs[KEY_EMAIL] ?: ""
+        )
+    }
     companion object {
         private val KEY_TOKEN = stringPreferencesKey("api_token")
         private val KEY_USER_ID = intPreferencesKey("user_id")

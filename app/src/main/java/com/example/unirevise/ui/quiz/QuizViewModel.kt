@@ -1,14 +1,14 @@
-package com.unirevise.ui.quiz
+package com.example.unirevise.ui.quiz
 
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
-import com.unirevise.data.local.QuestionEntity
-import com.unirevise.data.local.TopicEntity
-import com.unirevise.data.remote.AttemptAnswerRequest
-import com.unirevise.data.repository.UniReviseRepository
-import com.unirevise.worker.SyncAttemptsWorker
+import com.example.unirevise.data.local.QuestionEntity
+import com.example.unirevise.data.local.TopicEntity
+import com.example.unirevise.data.remote.AttemptAnswerRequest
+import com.example.unirevise.data.repository.UniReviseRepository
+import com.example.unirevise.worker.SyncAttemptsWorker
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 
