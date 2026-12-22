@@ -1,5 +1,8 @@
 package com.example.unirevise.ui
 
+import androidx.compose.ui.platform.LocalContext
+import com.unirevise.ui.quiz.QuizScreen
+import com.unirevise.ui.quiz.QuizViewModel
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -133,20 +136,21 @@ fun AppNavigation(
             }
         }
 
-        // Temporary placeholder until Step 8 (Timed Quiz Engine)
+
         composable(
             route = Routes.QUIZ,
             arguments = listOf(navArgument("topicId") { type = NavType.IntType })
-        ) {
-            Column(
-                modifier = Modifier.fillMaxSize().padding(24.dp),
-                verticalArrangement = Arrangement.Center,
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                Text("Quiz screen coming in Step 8!")
-                Spacer(modifier = Modifier.height(12.dp))
-                Button(onClick = { navController.popBackStack() }) { Text("Back") }
-            }
+        ) { backStackEntry ->
+            val topicId = backStackEntry.arguments?.getInt("topicId") ?: return@composable
+            val context = LocalContext.current
+            val quizViewModel: QuizViewModel = viewModel(
+                key = "quiz_$topicId",
+                factory = QuizViewModel.Factory(repo, context, topicId)
+            )
+            QuizScreen(
+                viewModel = quizViewModel,
+                onExit = { navController.popBackStack() }
+            )
         }
     }
 }
