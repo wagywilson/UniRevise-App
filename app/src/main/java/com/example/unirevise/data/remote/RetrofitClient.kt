@@ -9,8 +9,7 @@ import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 
 object RetrofitClient {
-    // 10.0.2.2 points to your PC's localhost from the Android Emulator
-    private const val BASE_URL = "http://10.0.2.2/unirevise/"
+    private const val BASE_URL = "https://56-228-141-165.sslip.io/unirevise/"
 
     fun create(sessionManager: SessionManager): ApiService {
         val authInterceptor = Interceptor { chain ->
