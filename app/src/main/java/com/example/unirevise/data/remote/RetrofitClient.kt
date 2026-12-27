@@ -9,16 +9,19 @@ import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 
 object RetrofitClient {
-    private const val BASE_URL = "https://56-228-141-165.sslip.io/unirevise/"
-
+    const val BASE_URL = "https://56-228-141-165.sslip.io/api/"
     fun create(sessionManager: SessionManager): ApiService {
         val authInterceptor = Interceptor { chain ->
             val token = runBlocking { sessionManager.getToken() }
-            val request = chain.request().newBuilder().apply {
-                if (!token.isNullOrBlank()) {
-                    addHeader("Authorization", "Bearer $token")
+            val request = chain.request().newBuilder()
+                .header("Accept", "application/json")
+                .header("User-Agent", "Mozilla/5.0 (Linux; Android 14) UniRevise/1.0")
+                .apply {
+                    if (!token.isNullOrBlank()) {
+                        header("Authorization", "Bearer $token")
+                    }
                 }
-            }.build()
+                .build()
             chain.proceed(request)
         }
 

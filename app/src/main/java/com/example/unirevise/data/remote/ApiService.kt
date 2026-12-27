@@ -3,34 +3,34 @@ package com.example.unirevise.data.remote
 import retrofit2.http.*
 
 interface ApiService {
-    @POST("register")
+    @POST("register.php")
     suspend fun register(@Body body: RegisterRequest): AuthResponse
 
-    @POST("login")
+    @POST("login.php")
     suspend fun login(@Body body: LoginRequest): AuthResponse
 
-    @GET("modules")
+    @GET("modules.php")
     suspend fun getModules(@Query("updated_since") updatedSince: String? = null): ModulesResponse
 
-    @GET("topics/{id}/lessons")
+    @GET("topic_lessons.php")
     suspend fun getTopicLessons(
-        @Path("id") topicId: Int,
+        @Query("id") topicId: Int,
         @Query("updated_since") updatedSince: String? = null
     ): LessonsResponse
 
-    @GET("topics/{id}/questions")
+    @GET("topic_questions.php")
     suspend fun getTopicQuestions(
-        @Path("id") topicId: Int,
+        @Query("id") topicId: Int,
         @Query("mode") mode: String = "quiz" // use "sync" when downloading offline
     ): QuestionsResponse
 
-    @POST("attempts")
+    @POST("attempts.php")
     suspend fun submitAttempt(@Body body: AttemptRequest): AttemptResponse
 
-    @GET("progress")
+    @GET("progress.php")
     suspend fun getProgress(): ProgressResponse
 
-    @GET("leaderboard")
+    @GET("leaderboard.php")
     suspend fun getLeaderboard(
         @Query("topic_id") topicId: Int? = null,
         @Query("limit") limit: Int = 25
